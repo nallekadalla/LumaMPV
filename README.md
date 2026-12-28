@@ -124,6 +124,10 @@ All registry keys are written under `HKA` (`HKCU` for per-user installs, `HKLM` 
 
 LumaMPV is licensed under the **GNU General Public License v3.0 or later**. See [LICENSE.md](LICENSE.md) and [UPSTREAM_LICENSE.md](UPSTREAM_LICENSE.md).
 
+## AI-Assisted Development
+
+LumaMPV was designed, customized, tested, and packaged with AI assistance (**Google Antigravity / Gemini**), while human direction, testing, and curation guided every feature and decision.
+
 ## Credits & Acknowledgements
 
 LumaMPV is built on top of the incredible work of the open-source community. Every core engine, script, font, tool, API, and sample media asset used in this project is credited below:
