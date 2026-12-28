@@ -1,8 +1,10 @@
-# FluentMPV
+# LumaMPV
 
-A clean, modern, **Windows 11 Fluent-styled** mpv media player distributed as a self-contained native Windows installer (`FluentMPV-Setup-1.0.0.exe`).
+*(formerly FluentMPV)*
 
-FluentMPV pairs mpv's speed and codec support with a refined **Light & Dark Material/Fluent UI**, a visual **Keybindings** screen, an organized **Settings Hub**, dynamic **GPU hardware acceleration**, automatic **playback resume**, and safe self-updating **`yt-dlp`** streaming support—all isolated inside `portable_config\` so it never interferes with an existing plain `mpv` installation.
+A clean, modern, **Windows 11 Fluent-styled** mpv media player distributed as a self-contained native Windows installer ([`FluentMPV-Setup-1.0.0.exe`](https://github.com/nallekadalla/LumaMPV/releases/download/v1.0.0/FluentMPV-Setup-1.0.0.exe)).
+
+LumaMPV pairs mpv's speed and codec support with a refined **Light & Dark Material/Fluent UI**, a visual **Keybindings** screen, an organized **Settings Hub**, dynamic **GPU hardware acceleration**, automatic **playback resume**, and safe self-updating **`yt-dlp`** streaming support—all isolated inside `portable_config\` so it never interferes with an existing plain `mpv` installation.
 
 ---
 
@@ -10,19 +12,19 @@ FluentMPV pairs mpv's speed and codec support with a refined **Light & Dark Mate
 
 | Light Mode Playback | Dark Mode Playback |
 | :---: | :---: |
-| ![FluentMPV Light Mode Playback](docs/screenshots/02-playback-light.png) | ![FluentMPV Dark Mode Playback](docs/screenshots/03-playback-dark.png) |
+| ![LumaMPV Light Mode Playback](docs/screenshots/02-playback-light.png) | ![LumaMPV Dark Mode Playback](docs/screenshots/03-playback-dark.png) |
 
 | Home Screen (Light) | Open Stream Link Modal |
 | :---: | :---: |
-| ![FluentMPV Home Screen Light Mode](docs/screenshots/01-home-light.png) | ![FluentMPV Open Stream Link Modal](docs/screenshots/06-open-link.png) |
+| ![LumaMPV Home Screen Light Mode](docs/screenshots/01-home-light.png) | ![LumaMPV Open Stream Link Modal](docs/screenshots/06-open-link.png) |
 
 | Settings Hub | Streaming & Updates |
 | :---: | :---: |
-| ![FluentMPV Settings Hub](docs/screenshots/04-settings-hub.png) | ![FluentMPV Streaming and Updates](docs/screenshots/04b-settings-updates.png) |
+| ![LumaMPV Settings Hub](docs/screenshots/04-settings-hub.png) | ![LumaMPV Streaming and Updates](docs/screenshots/04b-settings-updates.png) |
 
 ### Visual Keybindings Screen
 
-![FluentMPV Keybindings Screen](docs/screenshots/05-keybindings.png)
+![LumaMPV Keybindings Screen](docs/screenshots/05-keybindings.png)
 
 > *Sample video shown in playback screenshots: [Big Buck Bunny](https://peach.blender.org/) (Sunflower version, 720p H.264) © Blender Foundation, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).*
 
@@ -58,13 +60,13 @@ All default mpv bindings remain available and can be customized live from the Ke
 ## Project Layout
 
 ```text
-FluentMPV/
+LumaMPV/
 ├── assets/
 │   ├── fluentmpv.ico          # Multi-resolution Windows app icon (16–256px)
 │   └── fluentmpv.png          # 256px brand icon
 ├── config/
 │   ├── mpv.conf               # Lightweight default mpv configuration
-│   ├── input.conf             # Custom FluentMPV keybindings
+│   ├── input.conf             # Custom LumaMPV keybindings
 │   └── script-opts/
 │       ├── material-osc.conf
 │       ├── material-osc-menu.conf
@@ -120,11 +122,11 @@ All registry keys are written under `HKA` (`HKCU` for per-user installs, `HKLM` 
 
 ## License
 
-FluentMPV is licensed under the **GNU General Public License v3.0 or later**. See [LICENSE.md](LICENSE.md) and [UPSTREAM_LICENSE.md](UPSTREAM_LICENSE.md).
+LumaMPV is licensed under the **GNU General Public License v3.0 or later**. See [LICENSE.md](LICENSE.md) and [UPSTREAM_LICENSE.md](UPSTREAM_LICENSE.md).
 
 ## Credits & Acknowledgements
 
-FluentMPV is built on top of the incredible work of the open-source community. Every core engine, script, font, tool, API, and sample media asset used in this project is credited below:
+LumaMPV is built on top of the incredible work of the open-source community. Every core engine, script, font, tool, API, and sample media asset used in this project is credited below:
 
 | Project / Creator | Role | License |
 | :--- | :--- | :--- |
