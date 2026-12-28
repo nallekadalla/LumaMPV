@@ -118,14 +118,24 @@ All registry keys are written under `HKA` (`HKCU` for per-user installs, `HKLM` 
 
 ---
 
-## License & Credits
+## License
 
 FluentMPV is licensed under the **GNU General Public License v3.0 or later**. See [LICENSE.md](LICENSE.md) and [UPSTREAM_LICENSE.md](UPSTREAM_LICENSE.md).
 
-Special thanks to the open-source projects that make FluentMPV possible:
+## Credits & Acknowledgements
 
-- [mpv](https://mpv.io) — fast, lightweight, extensible media player core
-- **material-osc** — modern Material You OSC foundation for mpv
-- [thumbfast](https://github.com/po5/thumbfast) — high-performance on-the-fly thumbnailer
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) — feature-rich video/audio streaming extractor
-- [FFmpeg](https://ffmpeg.org) — multimedia decoding and processing library
+FluentMPV is built on top of the incredible work of the open-source community. Every core engine, script, font, tool, API, and sample media asset used in this project is credited below:
+
+| Project / Creator | Role | License |
+| :--- | :--- | :--- |
+| [mpv](https://github.com/mpv-player/mpv) | Core media player engine | GPL-2.0+ / LGPL-2.1+ |
+| [shinchiro / mpv-winbuild-cmake](https://github.com/shinchiro/mpv-winbuild-cmake) | Windows `mpv` builds with FFmpeg built in | GPL / LGPL |
+| [brahmkshatriya / material-osc](https://github.com/brahmkshatriya/material-osc) | Upstream Lua OSC base & design foundation (see [UPSTREAM_LICENSE.md](UPSTREAM_LICENSE.md)) | GPL-3.0 |
+| [po5 / thumbfast](https://github.com/po5/thumbfast) | On-the-fly seekbar preview thumbnailer | MPL-2.0 |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Streaming extractor & video downloader | Unlicense |
+| [FFmpeg & ffprobe](https://ffmpeg.org/) (Windows essentials builds by [Gyan Doshi](https://www.gyan.dev/ffmpeg/builds/)) | Video/audio decoding & muxing | LGPL-2.1+ / GPL-2.0+ |
+| [Google Fonts](https://fonts.google.com/) — **Google Sans Flex** & **Material Symbols Rounded** | UI typography & crisp vector iconography | OFL-1.1 / Apache-2.0 |
+| [SponsorBlock](https://sponsor.ajay.app/) ([source](https://github.com/ajayyy/SponsorBlock)) | Crowd-sourced segment skipping API | LGPL-3.0 |
+| [Inno Setup](https://jrsoftware.org/isinfo.php) | Windows single-`.exe` installer compiler | Inno Setup License |
+| [7-Zip](https://www.7-zip.org/) | Archive extraction used during packaging | LGPL / BSD |
+| *Big Buck Bunny* (Sunflower version) © [Blender Foundation](https://peach.blender.org/) | Sample video shown in playback screenshots (streamed via `test-videos.co.uk`) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
