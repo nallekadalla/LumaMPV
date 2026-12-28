@@ -6,6 +6,28 @@ FluentMPV pairs mpv's speed and codec support with a refined **Light & Dark Mate
 
 ---
 
+## Screenshots
+
+| Light Mode Playback | Dark Mode Playback |
+| :---: | :---: |
+| ![FluentMPV Light Mode Playback](docs/screenshots/02-playback-light.png) | ![FluentMPV Dark Mode Playback](docs/screenshots/03-playback-dark.png) |
+
+| Home Screen (Light) | Open Stream Link Modal |
+| :---: | :---: |
+| ![FluentMPV Home Screen Light Mode](docs/screenshots/01-home-light.png) | ![FluentMPV Open Stream Link Modal](docs/screenshots/06-open-link.png) |
+
+| Settings Hub | Streaming & Updates |
+| :---: | :---: |
+| ![FluentMPV Settings Hub](docs/screenshots/04-settings-hub.png) | ![FluentMPV Streaming and Updates](docs/screenshots/04b-settings-updates.png) |
+
+### Visual Keybindings Screen
+
+![FluentMPV Keybindings Screen](docs/screenshots/05-keybindings.png)
+
+> *Sample video shown in playback screenshots: [Big Buck Bunny](https://peach.blender.org/) (Sunflower version, 720p H.264) © Blender Foundation, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).*
+
+---
+
 ## Features
 
 - **Fluent Light & Dark UI** — Light mode by default with a one-click **Sun/Moon** toggle in the control bar, soft elevated surfaces, hairline borders, and customizable Fluent Blue (`#0078D4`) or Windows system accent colors.
