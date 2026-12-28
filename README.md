@@ -1,0 +1,109 @@
+# FluentMPV
+
+A clean, modern, **Windows 11 Fluent-styled** mpv media player distributed as a self-contained native Windows installer (`FluentMPV-Setup-1.0.0.exe`).
+
+FluentMPV pairs mpv's speed and codec support with a refined **Light & Dark Material/Fluent UI**, a visual **Keybindings** screen, an organized **Settings Hub**, dynamic **GPU hardware acceleration**, automatic **playback resume**, and safe self-updating **`yt-dlp`** streaming support—all isolated inside `portable_config\` so it never interferes with an existing plain `mpv` installation.
+
+---
+
+## Features
+
+- **Fluent Light & Dark UI** — Light mode by default with a one-click **Sun/Moon** toggle in the control bar, soft elevated surfaces, hairline borders, and customizable Fluent Blue (`#0078D4`) or Windows system accent colors.
+- **Visual Keybindings Screen** — Searchable, categorized shortcut manager replacing mpv's raw text popup. Rebind keys live directly to `input.conf`, run commands, restore defaults, or open `input.conf` in one click.
+- **Organized Settings Hub** — Grouped into clean pages for *Video & Playback*, *Audio*, *Subtitles*, *Appearance*, *Controls & Keys*, *Streaming & Updates*, and *Playback Speed*.
+- **Dynamic GPU Hardware Acceleration** — Automatically detects Windows video adapters at runtime and prefers discrete GPUs (NVIDIA, AMD, Intel Arc) with `hwdec=auto-safe` when enabled—zero hardcoded GPU names.
+- **Automatic Resume (Watch Later)** — Lightweight `watch-later-periodic.lua` saves playback position every 5 seconds while playing, plus on pause and seek, and clears saved state automatically at end of file.
+- **Safe Self-Updating Components & One-Click Rollback** — Bundles `yt-dlp.exe`, `ffmpeg.exe`, `ffprobe.exe`, and `thumbfast.lua` inside `portable_config\` for seamless streaming and downloading (`Open Stream Link` modal with Paste, Stream, and Download buttons + live progress toast). The unified component updater checks `yt-dlp`, `FFmpeg`, `thumbfast`, and `mpv` for updates every 24 hours, verifies checksums/syntax (`SHA2-256SUMS`, `--version`, LuaJIT `loadfile`), backs up previous versions to `.bak`, swaps atomically, and supports one-click **Rollback** (skipping rolled-back broken versions until a newer release ships).
+- **Native Windows Installer** — Single `.exe` installer built with Inno Setup 6. Supports both **per-user** (no admin required) and **all-users** installs, preserves user configs on upgrade, adds Start Menu/Desktop shortcuts, and registers video/audio file associations + Windows Default Apps (`HKA`).
+
+---
+
+## Default Keyboard Shortcuts
+
+| Key | Action |
+| :--- | :--- |
+| `Space` / `k` | Play / Pause |
+| `l` | Seek forward 10 seconds |
+| `j` | Seek backward 10 seconds |
+| `>` (`Shift + .`) | Increase speed by `0.25x` |
+| `<` (`Shift + ,`) | Decrease speed by `0.25x` |
+| `Ctrl + K` | Open Fluent Keybindings screen |
+
+All default mpv bindings remain available and can be customized live from the Keybindings screen or `portable_config\input.conf`.
+
+---
+
+## Project Layout
+
+```text
+FluentMPV/
+├── assets/
+│   ├── fluentmpv.ico          # Multi-resolution Windows app icon (16–256px)
+│   └── fluentmpv.png          # 256px brand icon
+├── config/
+│   ├── mpv.conf               # Lightweight default mpv configuration
+│   ├── input.conf             # Custom FluentMPV keybindings
+│   └── script-opts/
+│       ├── material-osc.conf
+│       ├── material-osc-menu.conf
+│       └── ytdl_hook.conf     # Template; installer writes dynamic ytdl_path
+├── fonts/                     # Bundled UI text & Material Symbols fonts
+├── installer/
+│   └── FluentMPV.iss          # Inno Setup 6 installer script
+├── scripts/
+│   ├── thumbfast.lua          # Seekbar hover thumbnails
+│   └── watch-later-periodic.lua
+├── src/                       # Modular Lua UI, theme, settings & services
+├── build.py                   # Bundles src/ + assets into dist/
+└── build_installer.ps1        # Runs build.py and compiles the single .exe installer
+```
+
+---
+
+## Building from Source
+
+### Prerequisites
+
+- **Python 3.10+** (standard library only; no FontTools required)
+- **Inno Setup 6** (`ISCC.exe`) for building the Windows installer `.exe`
+- Local `vendor/` binaries (ignored by Git):
+  - `vendor/mpv/` (`mpv.exe`, `mpv.com`, `d3dcompiler_43.dll`, etc.)
+  - `vendor/yt-dlp.exe`
+  - `vendor/ffmpeg/` (`ffmpeg.exe`, `ffprobe.exe`)
+
+### Build the Portable Bundle (`dist/`)
+
+```powershell
+python build.py
+```
+
+### Build the Single `.exe` Installer
+
+```powershell
+.\build_installer.ps1
+```
+
+This compiles `dist\FluentMPV-Setup-1.0.0.exe`.
+
+### Installed File Associations
+
+The optional **Register file associations & Windows Default Apps** task (enabled by default) registers:
+
+- **Video:** `.mp4`, `.mkv`, `.webm`, `.avi`, `.mov`, `.wmv`, `.flv`, `.m4v`, `.ts`, `.m2ts`, `.ogv`, `.3gp`
+- **Audio:** `.mp3`, `.flac`, `.wav`, `.m4a`, `.aac`, `.ogg`, `.opus`
+
+All registry keys are written under `HKA` (`HKCU` for per-user installs, `HKLM` for all-users installs) and cleanly removed on uninstall.
+
+---
+
+## License & Credits
+
+FluentMPV is licensed under the **GNU General Public License v3.0 or later**. See [LICENSE.md](LICENSE.md) and [UPSTREAM_LICENSE.md](UPSTREAM_LICENSE.md).
+
+Special thanks to the open-source projects that make FluentMPV possible:
+
+- [mpv](https://mpv.io) — fast, lightweight, extensible media player core
+- **material-osc** — modern Material You OSC foundation for mpv
+- [thumbfast](https://github.com/po5/thumbfast) — high-performance on-the-fly thumbnailer
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) — feature-rich video/audio streaming extractor
+- [FFmpeg](https://ffmpeg.org) — multimedia decoding and processing library

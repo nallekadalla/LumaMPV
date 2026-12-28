@@ -1,0 +1,30 @@
+# Downloaded upstream archives & prebuilt binaries
+.downloads/
+vendor/
+
+# Build & installer outputs
+dist/
+build/
+__pycache__/
+*.pyc
+*.pyo
+
+# Binaries & archives
+*.exe
+*.7z
+*.zip
+*.tar.gz
+
+# Runtime / updater artifacts
+*.bak
+*.new
+*.log
+watch_later/
+ytdlp-updater-state.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
