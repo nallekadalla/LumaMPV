@@ -1,5 +1,7 @@
 # LumaMPV
 
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE.md)
+
 *(formerly FluentMPV)*
 
 A clean, modern, **Windows 11 Fluent-styled** mpv media player distributed as a self-contained native Windows installer ([`FluentMPV-Setup-1.0.0.exe`](https://github.com/nallekadalla/LumaMPV/releases/download/v1.0.0/FluentMPV-Setup-1.0.0.exe)).
@@ -122,7 +124,7 @@ All registry keys are written under `HKA` (`HKCU` for per-user installs, `HKLM` 
 
 ## License
 
-LumaMPV is licensed under the **GNU General Public License v3.0 or later**. See [LICENSE.md](LICENSE.md) and [UPSTREAM_LICENSE.md](UPSTREAM_LICENSE.md).
+LumaMPV is distributed under the **GNU General Public License v3.0 (GPL-3.0)**, matching its upstream `material-osc` foundation and the combined bundled binaries. See [LICENSE.md](LICENSE.md) for the full component breakdown and [UPSTREAM_LICENSE.md](UPSTREAM_LICENSE.md) for the verbatim GPLv3 text.
 
 ## AI-Assisted Development
 
@@ -130,18 +132,36 @@ LumaMPV was designed, customized, tested, and packaged with AI assistance (**Goo
 
 ## Credits & Acknowledgements
 
-LumaMPV is built on top of the incredible work of the open-source community. Every core engine, script, font, tool, API, and sample media asset used in this project is credited below:
+LumaMPV is built on top of the incredible work of the open-source community. Component licenses below are verified directly against upstream repositories, source headers, and binary build flags:
+
+### Bundled / Redistributed Components
 
 | Project / Creator | Role | License |
 | :--- | :--- | :--- |
-| [mpv](https://github.com/mpv-player/mpv) | Core media player engine | GPL-2.0+ / LGPL-2.1+ |
-| [shinchiro / mpv-winbuild-cmake](https://github.com/shinchiro/mpv-winbuild-cmake) | Windows `mpv` builds with FFmpeg built in | GPL / LGPL |
 | [brahmkshatriya / material-osc](https://github.com/brahmkshatriya/material-osc) | Upstream Lua OSC base & design foundation (see [UPSTREAM_LICENSE.md](UPSTREAM_LICENSE.md)) | GPL-3.0 |
+| [mpv](https://github.com/mpv-player/mpv) | Core media player engine | GPL-2.0-or-later (LGPL-2.1-or-later without GPL files) |
+| [shinchiro / mpv-winbuild-cmake](https://github.com/shinchiro/mpv-winbuild-cmake) | Windows `mpv` builds with FFmpeg built in | GPL / LGPL (build output) |
 | [po5 / thumbfast](https://github.com/po5/thumbfast) | On-the-fly seekbar preview thumbnailer | MPL-2.0 |
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Streaming extractor & video downloader | Unlicense |
-| [FFmpeg & ffprobe](https://ffmpeg.org/) (Windows essentials builds by [Gyan Doshi](https://www.gyan.dev/ffmpeg/builds/)) | Video/audio decoding & muxing | LGPL-2.1+ / GPL-2.0+ |
-| [Google Fonts](https://fonts.google.com/) — **Google Sans Flex** & **Material Symbols Rounded** | UI typography & crisp vector iconography | OFL-1.1 / Apache-2.0 |
-| [SponsorBlock](https://sponsor.ajay.app/) ([source](https://github.com/ajayyy/SponsorBlock)) | Crowd-sourced segment skipping API | LGPL-3.0 |
-| [Inno Setup](https://jrsoftware.org/isinfo.php) | Windows single-`.exe` installer compiler | Inno Setup License |
-| [7-Zip](https://www.7-zip.org/) | Archive extraction used during packaging | LGPL / BSD |
-| *Big Buck Bunny* (Sunflower version) © [Blender Foundation](https://peach.blender.org/) | Sample video shown in playback screenshots (streamed via `test-videos.co.uk`) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [FFmpeg & ffprobe](https://ffmpeg.org/) (Windows essentials builds by [Gyan Doshi](https://www.gyan.dev/ffmpeg/builds/)) | Video/audio decoding & muxing (`--enable-gpl --enable-version3`) | GPL-3.0-or-later |
+| [Google Fonts](https://fonts.google.com/) — **Google Sans Flex** | UI typography | OFL-1.1 |
+| [Google Fonts](https://fonts.google.com/) — **Material Symbols Rounded** | Vector iconography | Apache-2.0 |
+
+### External Service / API (Not Bundled)
+
+| Project | Role | License |
+| :--- | :--- | :--- |
+| [SponsorBlock](https://sponsor.ajay.app/) ([source](https://github.com/ajayyy/SponsorBlock)) | Crowd-sourced segment skipping API | GPL-3.0 |
+
+### Build-Time-Only Tools (Not Bundled)
+
+| Tool | Role | License |
+| :--- | :--- | :--- |
+| [Inno Setup 6](https://jrsoftware.org/isinfo.php) | Windows single-`.exe` installer compiler | Inno Setup License |
+| [7-Zip](https://www.7-zip.org/) | Archive extraction during packaging | LGPL-2.1+ (with unRAR restriction) |
+
+### Sample Media (Screenshots Only, Not Bundled)
+
+| Asset | Credit | License |
+| :--- | :--- | :--- |
+| *Big Buck Bunny* (Sunflower version) | © [Blender Foundation](https://peach.blender.org/) (streamed via `test-videos.co.uk`) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
